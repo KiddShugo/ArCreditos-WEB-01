@@ -22,6 +22,14 @@
     const card = cal.closest('.plan-card');
     const img = card && card.querySelector('[data-ar-plan-img]');
     const nameEl = card && card.querySelector('[data-ar-plan-name]');
+    const tipoEl = card && card.querySelector('[data-ar-plan-tipo]');
+    const doneImg = card && card.querySelector('[data-ar-done-img]');
+
+    /* íconos dentro de los días: camión en la entrega, tilde en cada cuota pagada */
+    const SVG = (d) => `<svg class="cal__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+    days.forEach((d, i) => d.insertAdjacentHTML('beforeend', i === 0
+      ? SVG('M1 4h8.5v7H1zM9.5 6.5h3l2.5 2.5v2h-5.5M4 13.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6ZM12 13.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z')
+      : SVG('M3.5 8.5 6.5 11.5 12.5 4.5')));
     const corto = (p) => {   // "Freezer Exhibidor Inelro Puerta de Vidrio…" → "Freezer Exhibidor Inelro"
       const antes = p.marca ? p.nombre.split(p.marca)[0].trim() : '';
       return antes ? `${antes} ${p.marca}` : p.nombre;
@@ -33,7 +41,10 @@
     const showProd = (p) => {
       if (!img || !p) return;
       img.src = p.imagen;
+      if (doneImg) doneImg.src = p.imagen;
       if (nameEl) nameEl.textContent = corto(p);
+      const tipo = AR.cat.tipoPorId && AR.cat.tipoPorId.get(p.tipo);
+      if (tipoEl) tipoEl.textContent = [tipo && tipo.nombre, p.marca].filter(Boolean).join(' · ');
       card.setAttribute('aria-label', `Calendario de un plan de 28 días para ${p.nombre}: entrega el día 1 y la primera cuota al día siguiente`);
     };
     const swapProd = () => {
@@ -72,7 +83,7 @@
         swapProd();
       }
       paint();
-      if (today === TOTAL + 1 && card) { card.classList.add('is-done'); hold = 3; }   // plan pagado: el producto es tuyo
+      if (today === TOTAL + 1 && card) { card.classList.add('is-done'); hold = 4; }   // plan pagado: el producto es tuyo
     }, 700);
   }
 

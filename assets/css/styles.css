@@ -375,6 +375,32 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 .ar-calm .plan-card__img img, .ar-calm .plan-card__title, .ar-calm .plan-card__ok { transform: none !important; animation: none !important; }
 @media (max-width: 639px) { .plan-card__img { width: 48px; height: 48px; } }
 
+/* hero: foto más grande, rubro y marca, íconos en los días y cartel de plan completo */
+.plan-card { position: relative; overflow: hidden; }
+.plan-card__img { width: 76px; height: 76px; }
+.plan-card__tipo { margin: 2px 0 0 !important; font-size: 12px; letter-spacing: .04em; color: var(--muted); transition: opacity .25s ease; }
+.plan-card.is-swap .plan-card__tipo { opacity: 0; }
+.plan-card__head { align-items: center; }
+.cal__day { position: relative; }
+.cal__ico { position: absolute; right: 3px; bottom: 3px; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .3s var(--ar-ease); }
+.cal__day--deliver .cal__ico, .cal__day--paid .cal__ico { opacity: 1; transform: none; }
+.cal__day--paid .cal__ico { opacity: .75; }
+.cal__day--deliver .cal__ico { width: 14px; height: 14px; }
+.plan-card__foot span { display: inline-flex; align-items: center; gap: 6px; }
+.plan-card__foot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.plan-done { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; background: rgba(255,255,255,.96); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.plan-card.is-done .plan-done { opacity: 1; visibility: visible; transition: opacity .3s ease .25s, visibility 0s .25s; }
+.plan-done__img { width: 150px; height: 150px; display: grid; place-items: center; }
+.plan-done__img img { width: 100%; height: 100%; object-fit: contain; transform: scale(.7); transition: transform .6s var(--ar-ease) .25s; }
+.plan-card.is-done .plan-done__img img { transform: none; }
+.plan-done__badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--p-ink); color: #fff; font: 700 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .1em; transform: translateY(8px); opacity: 0; transition: transform .45s var(--ar-ease) .45s, opacity .3s ease .45s; }
+.plan-done__badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.plan-card.is-done .plan-done__badge { transform: none; opacity: 1; }
+.plan-done__txt { margin: 0; font-size: 15px; line-height: 1.35; color: var(--muted); }
+.plan-done__txt strong { color: var(--p-ink); font-size: 18px; }
+.ar-calm .cal__ico, .ar-calm .plan-done__img img, .ar-calm .plan-done__badge { transform: none !important; }
+@media (max-width: 639px) { .plan-card__img { width: 52px; height: 52px; } .plan-done__img { width: 96px; height: 96px; } .cal__ico { display: none; } }
+
 /* hero: botón "Ver el catálogo" más grande */
 .hero__text .btn-row .btn--primary { height: 64px; padding-inline: var(--s-7); font-size: 19px; letter-spacing: .06em; }
 .hero__text .btn-row .btn--primary .m-arrow { width: 14px; height: 14px; }
