@@ -74,7 +74,7 @@
         <div><dt>${p.valor ? 'Valor informado' : 'Valor'}</dt><dd class="vit__value">${esc(textoValor(p))}</dd></div>
       </dl>
       <div class="pc__actions vit__actions" style="--k:3"></div>
-      <a class="tlink vit__more" style="--k:4" href="?producto=${p.id}" data-vit-detalle>Ver detalle del producto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>`;
+      <a class="tlink vit__more" style="--k:4" href="producto.html?id=${p.id}">Ver detalle del producto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>`;
     pintarAcciones(p);
     stage.classList.toggle('is-added', AR.consulta.cantidad(p.id) > 0);
     mostrado = i;
@@ -175,7 +175,6 @@
     if (e.target.closest('[data-add]')) { AR.consulta.agregar(p.id); return; }
     const q = e.target.closest('[data-q]');
     if (q) { AR.consulta.fijar(p.id, AR.consulta.cantidad(p.id) + Number(q.dataset.q)); return; }
-    if (e.target.closest('[data-vit-detalle]') && AR.producto) { e.preventDefault(); AR.producto.abrir(p.id); }
   });
   // si la lista cambia (desde acá, el detalle o el panel), se actualizan los botones del producto grande
   AR.consulta.on((d) => {

@@ -48,7 +48,7 @@
         <div class="pc__media">${media(p)}<span class="pc__tag">${esc(tipo)}</span></div>
         <div class="pc__body">
           ${mm ? `<p class="pc__brand">${esc(mm)}</p>` : ''}
-          <h3 class="pc__name"><a class="pc__link" href="?producto=${p.id}#productos" data-detalle>${esc(p.nombre)}</a></h3>
+          <h3 class="pc__name"><a class="pc__link" href="producto.html?id=${p.id}">${esc(p.nombre)}</a></h3>
           <dl class="pc__facts">
             <div class="pc__fact"><dt>Plazo</dt><dd>${esc(textoPlazo(p))}</dd></div>
             <div class="pc__fact pc__fact--value"><dt>${p.valor ? 'Valor informado' : 'Valor'}</dt><dd${p.valor ? ' class="pc__value"' : ''}>${esc(textoValor(p))}</dd></div>
@@ -87,6 +87,9 @@
      la de destacados en el inicio). ctx.irA: filtra el catálogo sin salir de la página (solo en catalogo.html;
      en el inicio los enlaces de categoría llevan a catalogo.html). */
   function init() {
+    // los enlaces viejos al detalle (?producto=<id>) ahora llevan a la página del producto
+    const viejo = new URLSearchParams(location.search).get('producto');
+    if (viejo && C.porId.has(viejo)) { location.replace(`producto.html?id=${encodeURIComponent(viejo)}`); return; }
     const ctx = { lista: () => C.productos, irA: null };
     const dlg = document.getElementById('producto');
     const detalle = dlg ? crearDetalle(dlg, ctx) : null;
@@ -318,7 +321,7 @@
     /* API para el header y otros enlaces: llevar al catálogo con un filtro */
     AR.catalogoUI = {
       ir(parcial = {}) { cambiar({ categoria: '', tipo: '', q: '', orden: '', ...parcial }, { scroll: true }); },
-      abrir: (id) => detalle?.abrir(id),
+      abrir: (id) => { location.href = `producto.html?id=${encodeURIComponent(id)}`; },
     };
     ctx.irA = (parcial) => AR.catalogoUI.ir(parcial);
     document.addEventListener('click', (e) => {
