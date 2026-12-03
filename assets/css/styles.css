@@ -340,3 +340,14 @@ h1 { font-size: clamp(44px, 4.6vw + 8px, 84px); }
 /* footer sin el bloque "Consultá tu plan" arriba: mide lo que ocupan sus links, sin pantalla forzada */
 footer.closing:not(:has(.closing__cta)) { height: auto; min-height: 0; padding-top: var(--s-9); }
 footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-rows: auto; }
+
+/* footer: cada red con su color de marca, ícono en blanco */
+.footer__legal .socials a[href*="instagram.com"],
+.footer__legal .socials a[href*="facebook.com"],
+.footer__legal .socials a[data-wa] { color: #fff; border-color: transparent; }
+.footer__legal .socials a[href*="instagram.com"] { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.footer__legal .socials a[href*="facebook.com"] { background: #1877F2; }
+.footer__legal .socials a[data-wa] { background: #25D366; }
+.footer__legal .socials a[href*="instagram.com"]:hover,
+.footer__legal .socials a[href*="facebook.com"]:hover,
+.footer__legal .socials a[data-wa]:hover { color: #fff; filter: brightness(1.1); }
