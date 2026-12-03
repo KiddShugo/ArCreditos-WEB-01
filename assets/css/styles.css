@@ -336,3 +336,7 @@ h1 { font-size: clamp(44px, 4.6vw + 8px, 84px); }
 @media (max-width: 639px) { .closing__btns { flex-direction: column; align-items: stretch; } .closing__btns > .btn--secondary { width: 100%; } }
 /* planes apilados (tablet y teléfono): aire entre los plazos y los ejemplos */
 @media (max-width: 1023px) { #planes .grid--top > .start-7 { margin-top: var(--s-6); } }
+
+/* footer sin el bloque "Consultá tu plan" arriba: mide lo que ocupan sus links, sin pantalla forzada */
+footer.closing:not(:has(.closing__cta)) { height: auto; min-height: 0; padding-top: var(--s-9); }
+footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-rows: auto; }
