@@ -377,7 +377,13 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 
 /* hero: foto más grande, rubro y marca, íconos en los días y cartel de plan completo */
 .plan-card { position: relative; overflow: hidden; }
-.plan-card__img { width: 76px; height: 76px; }
+.plan-card__img { width: 76px; height: 76px; overflow: hidden; }
+/* la foto siempre adentro del recuadro, sea alta, ancha o con animación */
+.plan-card__img img, .plan-done__img img { box-sizing: border-box; display: block; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; }
+.plan-card__img img { padding: 6px; }
+.plan-done__img { overflow: hidden; }
+.plan-card__ok { display: none; }
+.ar-anim .plan-card.is-done .plan-card__img img { animation: none; }
 .plan-card__tipo { margin: 2px 0 0 !important; font-size: 12px; letter-spacing: .04em; color: var(--muted); transition: opacity .25s ease; }
 .plan-card.is-swap .plan-card__tipo { opacity: 0; }
 .plan-card__head { align-items: center; }
