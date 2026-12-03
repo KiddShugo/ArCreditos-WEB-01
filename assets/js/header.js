@@ -89,7 +89,12 @@
     trigger.setAttribute('aria-expanded', 'false');
     if (foco) trigger.focus();
   }
-  trigger.addEventListener('click', () => (item.classList.contains('is-open') ? cerrarDrop() : abrirDrop()));
+  /* en la computadora (con mouse) el clic lleva al catálogo; el desplegable se abre al pasar el mouse.
+     En el teléfono y la tablet no hay hover: el toque sigue abriendo y cerrando el desplegable. */
+  trigger.addEventListener('click', (e) => {
+    if (desktop.matches && finePointer.matches && e.detail > 0) { location.href = 'catalogo.html'; return; }
+    item.classList.contains('is-open') ? cerrarDrop() : abrirDrop();
+  });
   // mouse: abre con una pequeña intención y cierra con un respiro, para que no parpadee al pasar
   item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && desktop.matches && finePointer.matches) { clearTimeout(tClose); tOpen = setTimeout(abrirDrop, 90); } });
   item.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && desktop.matches) { clearTimeout(tOpen); tClose = setTimeout(cerrarDrop, 220); } });
