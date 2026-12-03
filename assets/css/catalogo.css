@@ -498,3 +498,47 @@ main > section.cpage-links { padding: var(--s-8) 0 var(--s-9); border-top: 1px s
 .pc__media img, .pm__media img { mix-blend-mode: normal; }
 .pc__media .pc__tag { color: var(--p-ink); }
 .pc--skel .pc__media { background: linear-gradient(100deg, #0b0b0b 40%, #1c1c1c 50%, #0b0b0b 60%) 0 0 / 300% 100%; }
+
+/* ================================================================ grilla del catálogo al estilo negrotm.com
+   foto sin fondo ni marco, todo centrado: nombre, valor grande, plazo en un recuadro y botón negro compacto.
+   Solo la grilla (#cat-grid): la vitrina del inicio y el detalle no cambian. */
+.cgrid { column-gap: 32px; row-gap: 56px; }
+.cgrid .pc__in, .cgrid .pc.is-in .pc__in { background: transparent; border: 0; box-shadow: none !important; transform: none !important; }
+.cgrid .pc__media { background: transparent; border: 0; aspect-ratio: 1 / 1; }
+.cgrid .pc__media img { padding: 6%; }
+.cgrid .pc__in:hover .pc__media img { transform: scale(1.06); }
+.cgrid .pc__tag, .cgrid .pc__brand, .cgrid .pc__wa { display: none; }
+.cgrid .pc__body { align-items: center; text-align: center; gap: 12px; padding: 14px 4px 0; }
+.cgrid .pc__name { font: 400 15px/1.3 var(--font-text); text-transform: uppercase; letter-spacing: .03em; }
+.cgrid .pc__facts { flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; }
+.cgrid .pc__fact--value { order: -1; text-align: center; }
+.cgrid .pc__fact--value dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cgrid .pc__value, .cgrid .pc__fact--value dd { font: 700 22px/1 var(--font-text) !important; letter-spacing: .01em; }
+.cgrid .pc__fact:not(.pc__fact--value) { display: flex; align-items: baseline; gap: 5px; padding: 8px 12px; border: 1px solid color-mix(in oklab, var(--p-ink) 30%, transparent); }
+.cgrid .pc__fact:not(.pc__fact--value) dt { font: 400 14px/1 var(--font-text); text-transform: none; letter-spacing: 0; color: var(--p-ink); }
+.cgrid .pc__fact:not(.pc__fact--value) dt::after { content: ":"; }
+.cgrid .pc__fact:not(.pc__fact--value) dd { font: 700 14px/1 var(--font-text); }
+.cgrid .pc__actions { justify-content: center; min-height: 38px; flex-wrap: wrap; }
+.cgrid .pc__add { flex: none; height: 38px; padding: 0 20px; font-size: 13px; letter-spacing: .06em; }
+.cgrid .pc__add svg { display: none; }
+.cgrid .pc__add-long { display: inline !important; }
+.cgrid .qty--card { height: 38px; }
+.cgrid .qty--card .qty__btn { width: 36px; }
+.cgrid .pc__added { margin-right: 0; }
+.cgrid .pc__added span { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; }
+.cgrid .pc.is-in .pc__name::before { content: "En el carrito · "; font-weight: 700; }
+.cgrid .pc.is-in .pc__added { display: none; }
+@media (max-width: 1023px) { .cgrid { column-gap: 20px; row-gap: 44px; } }
+/* teléfono: dos columnas como en la referencia, en vez de la tarjeta horizontal */
+@media (max-width: 559px) {
+  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 36px; }
+  .cgrid .pc__in { display: flex; flex-direction: column; }
+  .cgrid .pc__media { height: auto; border-right: 0; padding-top: 0; aspect-ratio: 1 / 1; }
+  .cgrid .pc__body { padding: 8px 0 0; gap: 10px; }
+  .cgrid .pc__name { font-size: 13px; }
+  .cgrid .pc__value, .cgrid .pc__fact--value dd { font-size: 19px !important; }
+  .cgrid .pc__fact:not(.pc__fact--value) { padding: 6px 8px; }
+  .cgrid .pc__fact:not(.pc__fact--value) :is(dt, dd) { font-size: 12.5px; }
+  .cgrid .pc__add { width: 100%; padding: 0 8px; font-size: 12px; }
+  .cgrid .pc__actions .qty--card { width: 100%; justify-content: space-between; }
+}
