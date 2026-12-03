@@ -16,6 +16,33 @@
     const TOTAL = days.length;           // 28
     let today = 5;                        // el día 5 es "hoy" al cargar
     let visible = true;
+    let hold = 0;                         // pausa corta con el plan completo, antes de arrancar otro
+
+    /* el producto del plan: rota entre los destacados que tienen foto, uno por cada vuelta */
+    const card = cal.closest('.plan-card');
+    const img = card && card.querySelector('[data-ar-plan-img]');
+    const nameEl = card && card.querySelector('[data-ar-plan-name]');
+    const corto = (p) => {   // "Freezer Exhibidor Inelro Puerta de Vidrio…" → "Freezer Exhibidor Inelro"
+      const antes = p.marca ? p.nombre.split(p.marca)[0].trim() : '';
+      return antes ? `${antes} ${p.marca}` : p.nombre;
+    };
+    const prods = ((window.AR && AR.cat && AR.cat.productos) || [])
+      .filter((p) => p.destacado && p.imagen).sort((a, b) => a.destacado - b.destacado);
+    prods.forEach((p) => { const i = new Image(); i.src = p.imagen; });   // precarga, para que el cambio no parpadee
+    let prodIdx = Math.max(0, prods.findIndex((p) => img && img.getAttribute('src') === p.imagen));
+    const showProd = (p) => {
+      if (!img || !p) return;
+      img.src = p.imagen;
+      if (nameEl) nameEl.textContent = corto(p);
+      card.setAttribute('aria-label', `Calendario de un plan de 28 días para ${p.nombre}: entrega el día 1 y la primera cuota al día siguiente`);
+    };
+    const swapProd = () => {
+      if (prods.length < 2) return;
+      prodIdx = (prodIdx + 1) % prods.length;
+      card.classList.add('is-swap');
+      setTimeout(() => { showProd(prods[prodIdx]); card.classList.remove('is-swap'); }, 260);
+    };
+    if (prods[prodIdx]) showProd(prods[prodIdx]);
 
     const paint = () => {
       days.forEach((d, i) => {
@@ -37,9 +64,15 @@
 
     setInterval(() => {
       if (!visible || document.hidden) return;
+      if (hold > 0) { hold--; return; }
       today = today >= TOTAL + 1 ? 2 : today + 1;   // al terminar, nueva entrega y vuelve a arrancar
-      if (today === 2) { cal.classList.add('is-reset'); setTimeout(() => cal.classList.remove('is-reset'), 400); }
+      if (today === 2) {
+        cal.classList.add('is-reset'); setTimeout(() => cal.classList.remove('is-reset'), 400);
+        if (card) card.classList.remove('is-done');
+        swapProd();
+      }
       paint();
+      if (today === TOTAL + 1 && card) { card.classList.add('is-done'); hold = 3; }   // plan pagado: el producto es tuyo
     }, 700);
   }
 
