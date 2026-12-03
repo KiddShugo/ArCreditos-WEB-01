@@ -59,15 +59,15 @@ html:not(.has-consulta) .cnt { display: none; }
 /* ---------------------------------------------------------------- nivel 2: navegación */
 .hdr__nav { position: relative; height: var(--hdr-nav); }
 .hdr__navbar { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
-.hdr__links { display: flex; align-items: stretch; height: 100%; gap: var(--s-2); }
+.hdr__links { display: flex; align-items: stretch; height: 100%; gap: 0; }
 .hdr__item { display: flex; align-items: stretch; }
 .hdr__link {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; background: none; cursor: pointer;
-  font: 500 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: .12em; color: color-mix(in oklab, var(--ink) 74%, transparent);
+  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; background: none; cursor: pointer;
+  font: 500 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: .06em; color: color-mix(in oklab, var(--ink) 74%, transparent);
   white-space: nowrap; transition: color .2s ease;
 }
 .hdr__link::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 2px; background: currentColor;
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 12px; height: 2px; background: currentColor;
   transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ar-ease);
 }
 .hdr__link:hover, .hdr__link[aria-current], .hdr__item.is-open > .hdr__link { color: var(--ink); }
@@ -93,8 +93,8 @@ html:not(.has-consulta) .cnt { display: none; }
 }
 /* notebook chica: la barra compacta deja solo el sello y el ícono de la lista */
 @media (min-width: 900px) and (max-width: 1199px) {
-  .hdr__link { padding: 0 10px; letter-spacing: .09em; }
-  .hdr__link::after { left: 10px; right: 10px; }
+  .hdr__link { padding: 0 8px; letter-spacing: .05em; }
+  .hdr__link::after { left: 8px; right: 8px; }
   .hdr__links { gap: 0; }
   .hdr__mini span, .hdr__mini-cart > span:not(.cnt) { display: none; }
   .drop__card { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 12px; }
