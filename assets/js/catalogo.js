@@ -29,13 +29,13 @@
   function acciones(p) {
     const n = AR.consulta.cantidad(p.id);
     const qty = n
-      ? `<div class="qty qty--card" role="group" aria-label="Cantidad de ${esc(p.nombre)} en tu consulta">
+      ? `<div class="qty qty--card" role="group" aria-label="Cantidad de ${esc(p.nombre)} en el carrito">
            <button type="button" class="qty__btn" data-q="-1" aria-label="${n === 1 ? 'Quitar de la consulta' : 'Restar uno'}">−</button>
            <span class="qty__n" aria-live="polite">${n}</span>
            <button type="button" class="qty__btn" data-q="1" aria-label="Sumar uno">+</button>
          </div>
-         <span class="pc__added">${ICON.check}<span>En tu consulta</span></span>`
-      : `<button type="button" class="btn btn--primary pc__add" data-add>${ICON.plus}<span>Agregar<span class="pc__add-long"> a la consulta</span></span></button>`;
+         <span class="pc__added">${ICON.check}<span>En el carrito</span></span>`
+      : `<button type="button" class="btn btn--primary pc__add" data-add>${ICON.plus}<span>Agregar<span class="pc__add-long"> al carrito</span></span></button>`;
     return `${qty}<a class="pc__wa" href="${AR.whatsapp.url(AR.whatsapp.mensajeProducto(p))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp solo este producto: ${esc(p.nombre)}" title="Consultar solo este producto por WhatsApp">${ICON.wa}</a>`;
   }
 
@@ -359,7 +359,7 @@
       el('[data-pm-n]').textContent = cant;
       el('[data-pm-menos]').disabled = cant <= 1;
       const add = el('[data-pm-add]');
-      add.innerHTML = n ? (n === cant ? `${ICON.check}<span>En tu consulta</span>` : `<span>Actualizar cantidad</span>`) : `${ICON.plus}<span>Agregar a mi consulta</span>`;
+      add.innerHTML = n ? (n === cant ? `${ICON.check}<span>En el carrito</span>` : `<span>Actualizar cantidad</span>`) : `${ICON.plus}<span>Agregar al carrito</span>`;
       add.classList.toggle('is-done', n > 0 && n === cant);
       el('[data-pm-ver]').hidden = !n;
       el('[data-pm-wa]').href = AR.whatsapp.url(AR.whatsapp.mensajeProducto(actual, cant));

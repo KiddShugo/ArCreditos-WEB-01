@@ -195,7 +195,7 @@
       const n = api.distintos();
       contadores.forEach((c) => {
         c.textContent = n;
-        c.closest('[data-consulta-abrir]')?.setAttribute('aria-label', n ? `Mi consulta: ${n} ${n === 1 ? 'producto' : 'productos'}` : 'Mi consulta: vacía');
+        c.closest('[data-consulta-abrir]')?.setAttribute('aria-label', n ? `Carrito: ${n} ${n === 1 ? 'producto' : 'productos'}` : 'Carrito: vacío');
         c.hidden = n === 0 && c.hasAttribute('data-ocultar-cero');
       });
       if (fab) fab.hidden = n === 0;
@@ -210,7 +210,7 @@
       if (drawer.open) pintarLista();
       if (d.tipo === 'nuevo' && !drawer.open && !document.getElementById('producto')?.open) {
         const p = porId.get(d.id);
-        api.avisar(`Agregaste ${p.nombre}`, { texto: 'Ver mi consulta', fn: () => api.abrir() });
+        api.avisar(`Agregaste ${p.nombre}`, { texto: 'Ver el carrito', fn: () => api.abrir() });
       }
     });
     pintarContadores();
