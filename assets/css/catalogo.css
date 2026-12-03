@@ -110,7 +110,7 @@ main > section.catalogo > .wrap { height: auto !important; display: block; }
 .pc__wa:hover { background: var(--p-ink); color: var(--p-bg); }
 .pc__wa:active { transform: scale(.94); }
 /* columna de texto angosta (teléfono, tablet): "Agregar" corto y el contador sin la leyenda */
-@container (max-width: 250px) { .pc__add-long { display: none; } .pc__added span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container (max-width: 170px) { .pc__add-long { display: none; } .pc__added span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .pc__in.is-pop { animation: pc-pop .6s ease-out; }
 @keyframes pc-pop { from { box-shadow: inset 0 0 0 1px var(--p-ink), 0 0 0 6px rgb(20 20 20 / .22); } to { box-shadow: inset 0 0 0 1px var(--p-ink), 0 0 0 0 rgb(20 20 20 / 0); } }
 
