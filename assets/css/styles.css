@@ -353,8 +353,13 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 
 /* hero: el panel del calendario más chico (no ocupa todo el alto) */
 @media (min-width: 1024px) {
-  .hero--split .hero__media.hero__media--ui { height: auto; width: fit-content; justify-self: end; align-self: center; padding: var(--s-5); }
+  .hero--split .hero__media.hero__media--ui { height: auto; width: fit-content; justify-self: center; align-self: center; padding: var(--s-5); }
   .hero__media--ui .plan-card { width: 360px; max-width: 100%; padding: var(--s-5); gap: var(--s-4); }
   .hero__media--ui .cal { gap: 4px; }
   .hero__media--ui .cal__day { padding: 4px 5px; font-size: 11px; }
 }
+
+/* hero: botón "Ver el catálogo" más grande */
+.hero__text .btn-row .btn--primary { height: 64px; padding-inline: var(--s-7); font-size: 19px; letter-spacing: .06em; }
+.hero__text .btn-row .btn--primary .m-arrow { width: 14px; height: 14px; }
+@media (max-width: 639px) { .hero__text .btn-row .btn--primary { height: 56px; font-size: 17px; width: 100%; } }
