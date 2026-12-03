@@ -169,3 +169,8 @@ main > section.promos > .wrap { height: auto !important; display: block; }
 .vit__media .vit__tag { color: var(--p-ink); }
 .vit__big { -webkit-text-stroke-color: rgb(245 244 239 / .22); }
 .vit__thumb, .vit__tab[aria-current="true"] .vit__thumb { background: #0b0b0b; color: #f5f4ef; }
+
+/* destacados: en lugar de la descripción, los tres puntos del plan */
+.vit__perks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.vit__perks li { display: flex; align-items: center; gap: 10px; font: 700 14px/1.2 var(--font-text); text-transform: uppercase; letter-spacing: .06em; }
+.vit__perks svg { flex: none; width: 22px; height: 22px; padding: 4px; background: var(--p-ink); fill: none; stroke: var(--p-bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

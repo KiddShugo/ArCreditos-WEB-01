@@ -64,7 +64,11 @@
     bodyEl.innerHTML = `
       <p class="vit__cat" style="--k:0">${esc(cat.nombre)}${mm ? `<span aria-hidden="true"> · </span>${esc(mm)}` : ''}</p>
       <h3 class="vit__name" style="--k:1">${esc(p.nombre)}</h3>
-      ${p.descripcion ? `<p class="vit__desc" style="--k:1">${esc(p.descripcion)}</p>` : ''}
+      <ul class="vit__perks" style="--k:2" aria-label="Cómo es el plan">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Sin anticipo</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Entrega en 24 horas</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Cobrador en tu local o Mercado Pago</li>
+      </ul>
       <dl class="vit__facts" style="--k:2">
         <div><dt>Plazo</dt><dd>${esc(textoPlazo(p))}</dd></div>
         <div><dt>${p.valor ? 'Valor informado' : 'Valor'}</dt><dd class="vit__value">${esc(textoValor(p))}</dd></div>
