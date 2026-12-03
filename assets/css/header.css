@@ -171,7 +171,7 @@ html:not(.has-consulta) .cnt { display: none; }
   .hdr.is-menu .hdr__links > li:nth-child(6) { animation-delay: 200ms; }
   .hdr.is-menu .hdr__link {
     width: 100%; height: 64px; padding: 0; justify-content: space-between; color: var(--ink);
-    font: 500 26px/1 var(--font-display); letter-spacing: .02em;
+    font: 700 26px/1 var(--font-display); letter-spacing: .02em;
   }
   .hdr.is-menu .hdr__link::after { display: none; }
   .hdr.is-menu .hdr__chev { width: 18px; height: 18px; }
