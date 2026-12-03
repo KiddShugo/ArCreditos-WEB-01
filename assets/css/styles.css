@@ -350,3 +350,11 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 .footer__legal .socials a[href*="instagram.com"]:hover,
 .footer__legal .socials a[href*="facebook.com"]:hover,
 .footer__legal .socials a[data-wa]:hover { color: #fff; filter: brightness(1.1); }
+
+/* hero: el panel del calendario más chico (no ocupa todo el alto) */
+@media (min-width: 1024px) {
+  .hero--split .hero__media.hero__media--ui { height: auto; align-self: center; padding: var(--s-5); }
+  .hero__media--ui .plan-card { width: min(100%, 360px); padding: var(--s-5); gap: var(--s-4); }
+  .hero__media--ui .cal { gap: 4px; }
+  .hero__media--ui .cal__day { padding: 4px 5px; font-size: 11px; }
+}
