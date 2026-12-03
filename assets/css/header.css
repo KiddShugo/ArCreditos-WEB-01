@@ -209,7 +209,6 @@ main section[tabindex="-1"]:focus { outline: none; }
 .social-float__btn:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 .social-float__btn--wa { background: #25D366; }
 /* en computadora, si aparece el botón "Mi consulta" (abajo a la derecha), las redes suben */
-body:has(.fab:not([hidden])) .social-float { bottom: 94px; }
 /* en celular: más chicos, pegados al borde y por encima de la barra inferior (Mi consulta / WhatsApp) */
 @media (max-width: 639px) {
   .social-float { right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); gap: 8px; }
