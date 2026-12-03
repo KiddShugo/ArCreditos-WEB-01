@@ -568,7 +568,7 @@ main > section.prod > .wrap { height: auto !important; display: block; }
 .prod__desc { font-size: 16px; line-height: 1.6; text-wrap: pretty; max-width: 56ch; }
 .prod__datos h2 { margin-bottom: 10px; font: 600 12px/1.2 var(--font-text); text-transform: uppercase; letter-spacing: .1em; color: var(--p-muted); }
 .prod__datos ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.prod__datos li { padding: 8px 12px; background: var(--p-surface); font-size: 14px; line-height: 1.2; }
+.prod__datos li { padding: 8px 12px; background: #fff; border: 1px solid color-mix(in oklab, var(--p-ink) 30%, transparent); font-size: 14px; line-height: 1.2; }
 .prod__buy { display: flex; gap: 10px; margin-top: 6px; }
 .prod__add { flex: 1; height: 52px; gap: 8px; font-size: 15px; letter-spacing: .06em; }
 .prod__add.is-done { background: var(--p-bg); color: var(--p-ink); border-color: var(--p-ink); }
