@@ -175,8 +175,25 @@ main > section.promos > .wrap { height: auto !important; display: block; }
 .vit__perks li { display: flex; align-items: center; gap: 10px; font: 700 14px/1.2 var(--font-text); text-transform: uppercase; letter-spacing: .06em; }
 .vit__perks svg { flex: none; width: 22px; height: 22px; padding: 4px; background: var(--p-ink); fill: none; stroke: var(--p-bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* catálogo completo: primeras marcas */
+/* catálogo completo: más compacto. El número al lado del título, las marcas en una franja al pie */
+.promos__cta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--s-6); padding: var(--s-6) var(--s-7); }
+.promos__cta-txt { gap: var(--s-3); }
+.promos__cta h3.promos__h { display: flex; align-items: flex-end; gap: 16px; max-width: none; }
+.promos__cta .promos__n { display: block; flex: none; font-size: clamp(56px, 5.4vw, 84px); line-height: .8; }
+.promos__h-txt { max-width: 14ch; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.05; }
 .promos__cta-txt strong { color: var(--ink); font-weight: 700; }
-.promos__marcas { list-style: none; margin: 0 0 var(--s-2); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 46ch; }
-.promos__marcas li { padding: 7px 12px; border: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); font: 700 13px/1 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
-.promos__marcas li.promos__marcas-mas { border-color: transparent; color: var(--muted); padding-inline: 4px; }
+.promos__cta .btn { margin-top: var(--s-1); }
+.promos__cats a { padding-block: 8px; }
+.promos__cat-ilu { width: 64px; }
+.promos__cats a { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.promos__marcas { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-top: var(--s-5); border-top: 1px solid #2a2a2a; }
+.promos__marcas-h { margin: 0; font: 700 12px/1 var(--font-text); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
+.promos__marcas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.promos__marcas li { font: 700 15px/1 var(--font-text); text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+.promos__marcas li.promos__marcas-mas { color: var(--muted); font-weight: 400; }
+@media (max-width: 1023px) { .promos__cta { grid-template-columns: minmax(0, 1fr); padding: var(--s-6); } }
+@media (max-width: 639px) {
+  .promos__cta { padding: var(--s-5); }
+  .promos__marcas ul { gap: 8px 16px; }
+  .promos__marcas li { font-size: 13px; }
+}
