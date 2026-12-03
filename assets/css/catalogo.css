@@ -526,8 +526,6 @@ main > section.cpage-links { padding: var(--s-8) 0 var(--s-9); border-top: 1px s
 .cgrid .qty--card .qty__btn { width: 36px; }
 .cgrid .pc__added { margin-right: 0; }
 .cgrid .pc__added span { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; }
-.cgrid .pc.is-in .pc__name::before { content: "En el carrito · "; font-weight: 700; }
-.cgrid .pc.is-in .pc__added { display: none; }
 @media (max-width: 1023px) { .cgrid { column-gap: 20px; row-gap: 44px; } }
 /* teléfono: dos columnas como en la referencia, en vez de la tarjeta horizontal */
 @media (max-width: 559px) {
@@ -542,3 +540,5 @@ main > section.cpage-links { padding: var(--s-8) 0 var(--s-9); border-top: 1px s
   .cgrid .pc__add { width: 100%; padding: 0 8px; font-size: 12px; }
   .cgrid .pc__actions .qty--card { width: 100%; justify-content: space-between; }
 }
+.cgrid .pc__added { font-size: 12px; }
+@media (max-width: 559px) { .cgrid .pc__added { width: 100%; justify-content: center; } }
