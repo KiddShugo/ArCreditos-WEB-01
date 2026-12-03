@@ -381,6 +381,9 @@ footer.closing:not(:has(.closing__cta)) > .wrap { height: auto; grid-template-ro
 .plan-card__tipo { margin: 2px 0 0 !important; font-size: 12px; letter-spacing: .04em; color: var(--muted); transition: opacity .25s ease; }
 .plan-card.is-swap .plan-card__tipo { opacity: 0; }
 .plan-card__head { align-items: center; }
+.plan-card__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: -4px; }
+.plan-card__top p { margin: 0; }
+.plan-card__title { margin-top: 0 !important; font-size: 20px; line-height: 1.15; }
 .cal__day { position: relative; }
 .cal__ico { position: absolute; right: 3px; bottom: 3px; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .3s var(--ar-ease); }
 .cal__day--deliver .cal__ico, .cal__day--paid .cal__ico { opacity: 1; transform: none; }
